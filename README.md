@@ -31,7 +31,7 @@ The application currently implements the following validation rules:
 ## Project Structure
 
 ```text
-PasswordValidationJavaBasicsProject/
+PasswordValidationJavaBasics/
 │
 ├── src/
 │   ├── main/
@@ -62,7 +62,7 @@ PasswordValidationJavaBasicsProject/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/alexcarasiov/PasswordValidationJavaBasicsProject.git
+git clone https://github.com/alexcarasiov/PasswordValidationJavaBasics.git
 ```
 
 ### Run the application
