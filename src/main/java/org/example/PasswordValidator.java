@@ -6,9 +6,12 @@ import java.util.Set;
 
 public final class PasswordValidator {
 
-    public static StringBuilder errorMessages = new  StringBuilder();
+    public static final int MIN_LENGTH = 8;
+    public static StringBuilder errorMessages = new StringBuilder();
 
     public static boolean isValid(String password) {
+        errorMessages.setLength(0);
+
         if (password == null || password.isBlank()) {
             errorMessages.append("Fehler: Ungültiges Passwort\n");
             return false;
