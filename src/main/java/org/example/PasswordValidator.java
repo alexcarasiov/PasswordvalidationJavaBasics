@@ -18,9 +18,8 @@ public final class PasswordValidator {
 
     public static boolean containsDigit(String password) {
         if (password != null && !password.isBlank()) {
-            Character[] digits = {'0','1','2','3','4','5','6','7','8','9'};
-            for (Character digit : digits){
-                if (password.contains(String.valueOf(digit))) {
+            for (char digit : password.toCharArray()){
+                if (Character.isDigit(digit)) {
                     return true;
                 }
             }
