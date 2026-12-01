@@ -1,6 +1,7 @@
 package org.example;
 
 
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
@@ -12,8 +13,7 @@ public class Main {
             while (true) {
                 System.out.println("Überlegen Sie sich ein Passwort: ");
                 String password = scanner.nextLine().trim();
-                if (password.equalsIgnoreCase(exit)) {
-                    boolean test = !scanner.hasNextLine();
+                if (password.toLowerCase(Locale.ROOT).equalsIgnoreCase(exit)) {
                     System.out.println("Programm beendet.");
                     break;
                 }

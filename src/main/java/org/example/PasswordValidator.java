@@ -1,6 +1,7 @@
 package org.example;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 public final class PasswordValidator {
@@ -63,7 +64,7 @@ public final class PasswordValidator {
             boolean hasCommonPassword = false;
 
             for (String commonPassword : COMMON_PASSWORDS) {
-                if (password.toLowerCase().equals(commonPassword)) {
+                if (password.toLowerCase(Locale.ROOT).equals(commonPassword)) {
                     hasCommonPassword = true;
                 }
             }
