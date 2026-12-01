@@ -1,6 +1,5 @@
 package org.example;
 
-import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
@@ -16,13 +15,14 @@ public final class PasswordValidator {
             errorMessages.append("Fehler: Ungültiges Passwort\n");
             return false;
         }
-        errorMessages.setLength(0);
-        boolean hasMinLength = hasMinLength(password, 8);
-        boolean containsDigit = containsDigit(password);
-        boolean containsUpperAndLower = containsUpperAndLower(password);
-        boolean isCommonPassword = isCommonPassword(password);
-        if (hasMinLength && containsDigit && containsUpperAndLower && !isCommonPassword) {
-            errorMessages.append("Erfolg: Das Passwort ist gültig. \n");
+
+        hasMinLength(password, MIN_LENGTH);
+        containsDigit(password);
+        containsUpperAndLower(password);
+        isCommonPassword(password);
+
+        if (errorMessages.isEmpty()) {
+            errorMessages.append("Erfolg: Das Passwort ist gültig\n");
             return true;
         }
 
