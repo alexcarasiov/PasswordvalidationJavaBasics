@@ -8,6 +8,22 @@ public final class PasswordValidator {
 
     public static StringBuilder errorMessages = new  StringBuilder();
 
+    public static boolean isValid(String password) {
+        if (password == null || password.isBlank()) {
+            return false;
+        }
+        errorMessages.setLength(0);
+        boolean hasMinLength = hasMinLength(password, 8);
+        boolean containsDigit = containsDigit(password);
+        boolean containsUpperAndLower = containsUpperAndLower(password);
+        boolean isCommonPassword = isCommonPassword(password);
+        if (hasMinLength && containsDigit && containsUpperAndLower && !isCommonPassword) {
+            errorMessages.append("Erfolg: Das Passwort ist gültig. \n");
+            return true;
+        }
+        return false;
+    }
+
     public static boolean hasMinLength(String password, int min){
         if (password != null && password.length() >= min) {
             return true;
@@ -82,21 +98,5 @@ public final class PasswordValidator {
         return true;
     }
 
-    // Optionale Gesamtsicht:
-    public static boolean isValid(String password){
-        if (password == null || password.isBlank()) {
-            return false;
-        }
-        errorMessages.setLength(0);
-        boolean hasMinLength = hasMinLength(password, 8);
-        boolean containsDigit = containsDigit(password);
-        boolean containsUpperAndLower = containsUpperAndLower(password);
-        boolean isCommonPassword = isCommonPassword(password);
-        if (hasMinLength && containsDigit && containsUpperAndLower && !isCommonPassword) {
-            errorMessages.append("Erfolg: Das Passwort ist gültig. \n");
-            return true;
-        }
-        return false;
-    }
 
 }
