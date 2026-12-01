@@ -16,6 +16,11 @@ public final class PasswordValidator {
             return false;
         }
 
+        if (password.contains(" ")) {
+            errorMessages.append("Fehler: Leerzeichen sind nicht erlaubt\n");
+            return false;
+        }
+
         hasMinLength(password, MIN_LENGTH);
         containsDigit(password);
         containsUpperAndLower(password);
