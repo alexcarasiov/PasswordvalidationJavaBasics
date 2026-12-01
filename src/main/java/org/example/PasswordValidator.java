@@ -20,13 +20,14 @@ public final class PasswordValidator {
         containsDigit(password);
         containsUpperAndLower(password);
         isCommonPassword(password);
+        containsSpecialChar(password, SPECIAL_SYMBOLS);
 
         if (errorMessages.isEmpty()) {
             errorMessages.append("Erfolg: Das Passwort ist gültig\n");
             return true;
         }
 
-        return false;
+        return true;
     }
 
     public static boolean hasMinLength(String password, int min) {
@@ -90,8 +91,21 @@ public final class PasswordValidator {
     }
 
     // Bonus:
-    public static boolean containsSpecialChar(String password, String allowed){
-        return true;
+    private static final String SPECIAL_SYMBOLS = "!@#$%^&*()-_+=[]{};:,.?/\\|~";
+
+    public static boolean containsSpecialChar(String password, String allowed) {
+        if (password != null && !password.isBlank()) {
+
+            for (Character allowedSymbol : allowed.toCharArray()) {
+                for (Character passwordLetter : password.toCharArray()) {
+                    if (allowedSymbol.equals(passwordLetter)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        errorMessages.append("Fehler: Das Passwort muss mindestens einen Sonderzeichen enthalten\n");
+        return false;
     }
 
 
