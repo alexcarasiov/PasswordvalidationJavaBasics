@@ -88,12 +88,13 @@ public final class PasswordValidator {
         if (password == null || password.isBlank()) {
             return false;
         }
+        errorMessages.setLength(0);
         boolean hasMinLength = hasMinLength(password, 8);
         boolean containsDigit = containsDigit(password);
         boolean containsUpperAndLower = containsUpperAndLower(password);
         boolean isCommonPassword = isCommonPassword(password);
         if (hasMinLength && containsDigit && containsUpperAndLower && !isCommonPassword) {
-            errorMessages.append("Erfolg: Sie haben sich erfolgreich registriert. \n");
+            errorMessages.append("Erfolg: Das Passwort ist gültig. \n");
             return true;
         }
         return false;
