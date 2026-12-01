@@ -111,9 +111,9 @@ The project will be continuously improved as new Java concepts and programming t
 - [x] Common password collection using Set.
 - [x] Centralized validation messages using StringBuilder.
 - [ ] Complete special character validation.
-- [ ] Implement and complete JUnit unit tests.
-- [ ] Add continuous application execution using a loop.
-- [ ] Implement an exit command (e.g. `exit`) to terminate the application.
+- [x] Implement and complete JUnit unit tests.
+- [x] Add continuous application execution using a loop.
+- [x] Implement an exit command (e.g. `exit`) to terminate the application.
 - [ ] Improve input handling and error management.
 - [ ] Load common passwords from an external file.
 - [ ] Refactor and improve code structure.
