@@ -10,6 +10,7 @@ public final class PasswordValidator {
 
     public static boolean isValid(String password) {
         if (password == null || password.isBlank()) {
+            errorMessages.append("Fehler: Ungültiges Passwort\n");
             return false;
         }
         errorMessages.setLength(0);
@@ -21,14 +22,15 @@ public final class PasswordValidator {
             errorMessages.append("Erfolg: Das Passwort ist gültig. \n");
             return true;
         }
+
         return false;
     }
 
-    public static boolean hasMinLength(String password, int min){
+    public static boolean hasMinLength(String password, int min) {
         if (password != null && password.length() >= min) {
             return true;
         }
-        errorMessages.append("Fehler: Das Passwort muss mindestens "+min+" Zeichen lang sein \n");
+        errorMessages.append("Fehler: Das Passwort muss mindestens "+min+" Zeichen lang sein\n");
         return false;
     }
 
@@ -40,8 +42,8 @@ public final class PasswordValidator {
                 }
             }
         }
-        errorMessages.append("Fehler: Das Passwort muss mindestens eine Ziffer enthalten. \n");
-        return  false;
+        errorMessages.append("Fehler: Das Passwort muss mindestens eine Ziffer enthalten\n");
+        return false;
     }
 
     public static boolean containsUpperAndLower(String password){
@@ -56,11 +58,11 @@ public final class PasswordValidator {
                     isLower = true;
                 }
                 if (isUpper && isLower) {
-                    return  true;
+                    return true;
                 }
             }
         }
-        errorMessages.append("Fehler: Das Passwort muss mindestens einen Großbuchstaben und einen Kleinbuchstaben enthalten. \n");
+        errorMessages.append("Fehler: Das Passwort muss mindestens einen Großbuchstaben und einen Kleinbuchstaben enthalten\n");
         return false;
     }
 
@@ -76,18 +78,9 @@ public final class PasswordValidator {
 
     public static boolean isCommonPassword(String password) {
         if (password != null) {
-            boolean hasCommonPassword = false;
-
-            for (String commonPassword : COMMON_PASSWORDS) {
-                if (password.toLowerCase(Locale.ROOT).equals(commonPassword)) {
-                    hasCommonPassword = true;
-                }
-            }
-//            Set<String> commonPasswords = Set.of("passwort", "admin", "administrator", "user", "qwert", "abcdefg", "xyz", "asdfg");
-//            hasCommonPassword = commonPasswords.stream().anyMatch(password::contains);
-            if (hasCommonPassword) {
-                errorMessages.append("Fehler: Ein häufig verwendetes Passwort. \n");
-                return hasCommonPassword;
+            if (COMMON_PASSWORDS.contains(password.toLowerCase(Locale.ROOT))) {
+                errorMessages.append("Fehler: Ein häufig verwendetes Passwort\n");
+                return true;
             }
         }
         return false;
