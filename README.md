@@ -110,13 +110,13 @@ The project will be continuously improved as new Java concepts and programming t
 - [x] Uppercase and lowercase validation.
 - [x] Common password collection using Set.
 - [x] Centralized validation messages using StringBuilder.
-- [ ] Complete special character validation.
+- [x] Complete special character validation.
 - [x] Implement and complete JUnit unit tests.
 - [x] Add continuous application execution using a loop.
 - [x] Implement an exit command (e.g. `exit`) to terminate the application.
 - [ ] Improve input handling and error management.
 - [ ] Load common passwords from an external file.
-- [ ] Refactor and improve code structure.
+- [x] Refactor and improve code structure.
 
 ## Learning Objectives
 
