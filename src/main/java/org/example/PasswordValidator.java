@@ -9,13 +9,10 @@ public final class PasswordValidator {
     public static StringBuilder errorMessages = new StringBuilder();
 
     public static boolean isValid(String password) {
-        errorMessages.setLength(0);
-
         if (password == null || password.isBlank()) {
             errorMessages.append("Fehler: Ungültiges Passwort\n");
             return false;
         }
-
         if (password.contains(" ")) {
             errorMessages.append("Fehler: Leerzeichen sind nicht erlaubt\n");
             return false;
@@ -30,9 +27,9 @@ public final class PasswordValidator {
         if (errorMessages.isEmpty()) {
             errorMessages.append("Erfolg: Das Passwort ist gültig\n");
             return true;
+        } else {
+            return false;
         }
-
-        return true;
     }
 
     public static boolean hasMinLength(String password, int min) {

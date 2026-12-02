@@ -19,6 +19,7 @@ public class Main {
                     System.out.println("Programm beendet");
                     break;
                 }
+                PasswordValidator.errorMessages.setLength(0);
                 boolean isValidPassword = PasswordValidator.isValid(password);
                 System.out.println(PasswordValidator.errorMessages);
             }
